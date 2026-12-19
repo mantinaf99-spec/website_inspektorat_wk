@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Portal Resmi Inspektorat Daerah Kabupaten Way Kanan — Bumi Ramik Ragom. Layanan SKBT, Klinik Konsultasi APB Kampung/SPIP, Pengaduan WBS, Survei SKM & Pengendalian Gratifikasi (UPG).">
+  <meta name="theme-color" content="#0A192F">
+  <title>Inspektorat Daerah Kabupaten Way Kanan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 74'%3E%3Cpath d='M4 4 H60 V46 C60 58 32 70 32 70 C32 70 4 58 4 46 Z' fill='%230077B6' stroke='%23EAB308' stroke-width='4'/%3E%3Crect x='26' y='18' width='12' height='44' fill='%23DC2626'/%3E%3Ccircle cx='32' cy='43' r='7' fill='%23EAB308'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0A192F;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #portalFrame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background: #F8FAFC;
+    }
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0A192F 0%, #0F294A 60%, #0077B6 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 9999;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      text-align: center;
+      padding: 20px;
+    }
+    .loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #EAB308;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .loader-sub {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+    }
+  </style>
+</head>
+<body>
+  <div class="loader-overlay" id="loaderBox">
+    <div class="spinner"></div>
+    <div class="loader-title">PEMERINTAH KABUPATEN WAY KANAN</div>
+    <div class="loader-sub">Memuat Portal Resmi Inspektorat Daerah...</div>
+  </div>
+
+  <iframe
+    id="portalFrame"
+    title="Portal Resmi Inspektorat Daerah Kabupaten Way Kanan"
+    allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
+    allowfullscreen
+  ></iframe>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT (/exec)
+    // Ganti URL di bawah ini dengan URL Web App terbaru dari Google Apps Script
+    // =========================================================================
+    var GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx4kZ91ALUPbhezDUun1iJ-rmcYjh3ga6v9VWb-DF1XJWgS1LUAXHJQpaQZW4bQT-orZA/exec";
+
+    (function initWrapper() {
+      var frame = document.getElementById("portalFrame");
+      var loader = document.getElementById("loaderBox");
+
+      // Teruskan parameter query dari URL GitHub/Vercel (?admin=1, ?survei=skm, ?survei=gratifikasi, dll.)
+      var currentSearch = window.location.search || "";
+      var targetUrl = GAS_WEB_APP_URL;
+      if (currentSearch) {
+        targetUrl += (targetUrl.indexOf("?") === -1 ? "" : "&") + currentSearch.replace(/^\?/, (targetUrl.indexOf("?") === -1 ? "?" : ""));
+      }
+
+      frame.src = targetUrl;
+
+      frame.addEventListener("load", function() {
+        setTimeout(function() {
+          loader.classList.add("hidden");
+        }, 250);
+      });
+
+      // Pengaman jika event load lambat
+      setTimeout(function() {
+        loader.classList.add("hidden");
+      }, 4500);
+    })();
+  </script>
+</body>
+</html>
